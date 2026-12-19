@@ -10,12 +10,12 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git --version`
 
 ### 1.2 Configure Git Username
-- **Command:** `git config --global user.name`
+- **Command:** `git config --global user.name "Sudiksha Sutar"`
 - **Purpose:** Sets the username used to identify commits.
 - **Example:** `git config --global user.name "Sudiksha Sutar"`
 
 ### 1.3 Configure Git Email
-- **Command:** `git config --global user.email`
+- **Command:** `git config --global user.email "sudikshasutar@gmail.com"`
 - **Purpose:** Sets the email address associated with Git commits.
 - **Example:** `git config --global user.email "sudikshasutar@gmail.com"`
 
@@ -37,7 +37,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git status`
 
 ### 2.3 Stage a Specific File
-- **Command:** `git add`
+- **Command:** `git add <file-name>`
 - **Purpose:** Adds changes from a specified file to the staging area.
 - **Example:** `git add git-commands.md`
 
@@ -47,7 +47,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git add .`
 
 ### 2.5 Commit Changes
-- **Command:** `git commit`
+- **Command:** `git commit -m "<commit-message>"`
 - **Purpose:** Saves staged changes as a new commit in the repository.
 - **Example:** `git commit -m "Add Git commands reference"`
 
@@ -76,7 +76,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 ## 4. Additional Useful Git Commands
 
 ### 4.1 Rename a Branch
-- **Command:** `git branch -M`
+- **Command:** `git branch -M <new-branch-name>`
 - **Purpose:** Renames the current branch.
 - **Example:** `git branch -M main`
 
@@ -87,12 +87,12 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 4.3 Show the Latest Commit
 - **Command:** `git show`
-- **Purpose:** Displays details and changes introduced by a commit.
+- **Purpose:** Displays details and changes introduced by the latest commit.
 - **Example:** `git show`
 
 ### 4.4 Compare Two Commits
-- **Command:** `git diff HEAD~1 HEAD`
-- **Purpose:** Displays differences between the latest commit and its previous commit.
+- **Command:** `git diff <commit-1> <commit-2>`
+- **Purpose:** Displays differences between two commits.
 - **Example:** `git diff HEAD~1 HEAD`
 
 ## 5. Branching & Remote Commands
@@ -107,7 +107,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Switches to an existing branch.
 - **Example:** `git switch master`
 
-### 5.3 Delete a Branch
+### 5.3 Delete a Merged Branch
 - **Command:** `git branch -d <branch-name>`
 - **Purpose:** Deletes a local branch that has been merged.
 - **Example:** `git branch -d feature-update`
@@ -123,19 +123,57 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git clone https://github.com/user/repository.git`
 
 ### 5.6 Fetch Remote Changes
-- **Command:** `git fetch`
-- **Purpose:** Downloads updates from a remote repository without merging them.
+- **Command:** `git fetch <remote-name>`
+- **Purpose:** Downloads updates from a remote repository without integrating them into the current branch.
 - **Example:** `git fetch origin`
 
 ### 5.7 Pull Remote Changes
-- **Command:** `git pull`
-- **Purpose:** Fetches and integrates changes from a remote repository.
+- **Command:** `git pull <remote-name> <branch-name>`
+- **Purpose:** Fetches and integrates changes from a remote branch into the current branch.
 - **Example:** `git pull origin master`
 
 ### 5.8 Push Local Commits
-- **Command:** `git push`
+- **Command:** `git push <remote-name> <branch-name>`
 - **Purpose:** Uploads local commits to a remote repository.
 - **Example:** `git push origin master`
+
+## 6. Undo Changes & Stash Commands
+
+### 6.1 Discard Unstaged Changes
+- **Command:** `git restore <file-name>`
+- **Purpose:** Discards unstaged changes in a specified tracked file.
+- **Example:** `git restore git-commands.md`
+- **Note:** This permanently discards the unstaged changes in that file.
+
+### 6.2 Unstage a File
+- **Command:** `git restore --staged <file-name>`
+- **Purpose:** Removes a file from the staging area without deleting its working directory changes.
+- **Example:** `git restore --staged git-commands.md`
+
+### 6.3 Temporarily Save Changes
+- **Command:** `git stash`
+- **Purpose:** Temporarily saves tracked changes and restores a clean working directory.
+- **Example:** `git stash`
+
+### 6.4 Include Untracked Files in a Stash
+- **Command:** `git stash -u`
+- **Purpose:** Temporarily saves tracked and untracked files.
+- **Example:** `git stash -u`
+
+### 6.5 View Stashed Changes
+- **Command:** `git stash list`
+- **Purpose:** Displays all saved stashes.
+- **Example:** `git stash list`
+
+### 6.6 Restore Stashed Changes
+- **Command:** `git stash pop`
+- **Purpose:** Applies the latest stash and removes it from the stash list if successfully applied.
+- **Example:** `git stash pop`
+
+### 6.7 Apply a Stash Without Removing It
+- **Command:** `git stash apply`
+- **Purpose:** Applies the latest stash while keeping it in the stash list.
+- **Example:** `git stash apply`
 
 ## Learning Progress
 
@@ -148,6 +186,6 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Learned how to view changes and commit history.
 - Explored additional Git branch and comparison commands.
 - Learned branch switching and remote repository commands.
-- Practised understanding Git collaboration workflows.
+- Learned how to restore changes and temporarily save work using Git stash.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
