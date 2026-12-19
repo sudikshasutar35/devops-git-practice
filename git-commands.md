@@ -73,6 +73,28 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Displays commit history in a compact, single-line format.
 - **Example:** `git log --oneline`
 
+## 4. Additional Useful Git Commands
+
+### 4.1 Rename a Branch
+- **Command:** `git branch -M`
+- **Purpose:** Renames the current branch.
+- **Example:** `git branch -M main`
+
+### 4.2 List Branches
+- **Command:** `git branch`
+- **Purpose:** Displays all local branches.
+- **Example:** `git branch`
+
+### 4.3 Show the Latest Commit
+- **Command:** `git show`
+- **Purpose:** Displays details and changes introduced by a commit.
+- **Example:** `git show`
+
+### 4.4 Compare Two Commits
+- **Command:** `git diff HEAD~1 HEAD`
+- **Purpose:** Displays differences between the latest commit and its previous commit.
+- **Example:** `git diff HEAD~1 HEAD`
+
 ---
 
 ## Learning Progress
@@ -81,6 +103,9 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Configured Git username and email.
 - Initialized a local Git repository.
 - Explored the hidden `.git` directory.
-- Learned basic Git setup, workflow and viewing commands.
+- Learned Git setup, configuration and basic workflow commands.
+- Practised staging and committing changes.
+- Learned how to view changes and commit history.
+- Explored additional Git branch and comparison commands.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
