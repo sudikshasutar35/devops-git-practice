@@ -95,7 +95,47 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Displays differences between the latest commit and its previous commit.
 - **Example:** `git diff HEAD~1 HEAD`
 
----
+## 5. Branching & Remote Commands
+
+### 5.1 Create and Switch to a New Branch
+- **Command:** `git switch -c <branch-name>`
+- **Purpose:** Creates a new branch and switches to it.
+- **Example:** `git switch -c feature-update`
+
+### 5.2 Switch Between Branches
+- **Command:** `git switch <branch-name>`
+- **Purpose:** Switches to an existing branch.
+- **Example:** `git switch master`
+
+### 5.3 Delete a Branch
+- **Command:** `git branch -d <branch-name>`
+- **Purpose:** Deletes a local branch that has been merged.
+- **Example:** `git branch -d feature-update`
+
+### 5.4 View Remote Repositories
+- **Command:** `git remote -v`
+- **Purpose:** Displays the URLs of configured remote repositories.
+- **Example:** `git remote -v`
+
+### 5.5 Clone a Repository
+- **Command:** `git clone <repository-url>`
+- **Purpose:** Creates a local copy of a remote repository.
+- **Example:** `git clone https://github.com/user/repository.git`
+
+### 5.6 Fetch Remote Changes
+- **Command:** `git fetch`
+- **Purpose:** Downloads updates from a remote repository without merging them.
+- **Example:** `git fetch origin`
+
+### 5.7 Pull Remote Changes
+- **Command:** `git pull`
+- **Purpose:** Fetches and integrates changes from a remote repository.
+- **Example:** `git pull origin master`
+
+### 5.8 Push Local Commits
+- **Command:** `git push`
+- **Purpose:** Uploads local commits to a remote repository.
+- **Example:** `git push origin master`
 
 ## Learning Progress
 
@@ -107,5 +147,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Practised staging and committing changes.
 - Learned how to view changes and commit history.
 - Explored additional Git branch and comparison commands.
+- Learned branch switching and remote repository commands.
+- Practised understanding Git collaboration workflows.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
