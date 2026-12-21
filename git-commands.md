@@ -276,3 +276,5 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Practised restoring changes and temporarily saving work using Git stash.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
+
+- Day 23: Practised Git branching, remote repositories, pushing, fetching, and pulling.
