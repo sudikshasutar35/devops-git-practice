@@ -24,7 +24,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Displays all global Git configuration settings.
 - **Example:** `git config --global --list`
 
-## 2. Basic Workflow
+## 2. Basic Git Workflow
 
 ### 2.1 Initialize a Repository
 - **Command:** `git init`
@@ -51,7 +51,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Saves staged changes as a new commit in the repository.
 - **Example:** `git commit -m "Add Git commands reference"`
 
-## 3. Viewing Changes
+## 3. Viewing Changes & Commit History
 
 ### 3.1 View Unstaged Changes
 - **Command:** `git diff`
@@ -73,104 +73,186 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Purpose:** Displays commit history in a compact, single-line format.
 - **Example:** `git log --oneline`
 
-## 4. Additional Useful Git Commands
-
-### 4.1 Rename a Branch
-- **Command:** `git branch -M <new-branch-name>`
-- **Purpose:** Renames the current branch.
-- **Example:** `git branch -M main`
-
-### 4.2 List Branches
-- **Command:** `git branch`
-- **Purpose:** Displays all local branches.
-- **Example:** `git branch`
-
-### 4.3 Show the Latest Commit
+### 3.5 Show the Latest Commit
 - **Command:** `git show`
 - **Purpose:** Displays details and changes introduced by the latest commit.
 - **Example:** `git show`
 
-### 4.4 Compare Two Commits
+### 3.6 Compare Two Commits
 - **Command:** `git diff <commit-1> <commit-2>`
 - **Purpose:** Displays differences between two commits.
 - **Example:** `git diff HEAD~1 HEAD`
 
-## 5. Branching & Remote Commands
+## 4. Git Branching Commands
 
-### 5.1 Create and Switch to a New Branch
-- **Command:** `git switch -c <branch-name>`
-- **Purpose:** Creates a new branch and switches to it.
-- **Example:** `git switch -c feature-update`
+### 4.1 List Local Branches
+- **Command:** `git branch`
+- **Purpose:** Displays all local branches. The current branch is marked with an asterisk (*).
+- **Example:** `git branch`
 
-### 5.2 Switch Between Branches
+### 4.2 Create a New Branch
+- **Command:** `git branch <branch-name>`
+- **Purpose:** Creates a new branch without switching to it.
+- **Example:** `git branch feature-1`
+
+### 4.3 Switch Between Branches
 - **Command:** `git switch <branch-name>`
 - **Purpose:** Switches to an existing branch.
-- **Example:** `git switch master`
+- **Example:** `git switch main`
 
-### 5.3 Delete a Merged Branch
+### 4.4 Create and Switch to a New Branch
+- **Command:** `git switch -c <branch-name>`
+- **Purpose:** Creates a new branch and switches to it in one command.
+- **Example:** `git switch -c feature-2`
+
+### 4.5 Switch Branch Using Checkout
+- **Command:** `git checkout <branch-name>`
+- **Purpose:** Switches to an existing branch. It is an older, multi-purpose Git command.
+- **Example:** `git checkout main`
+
+### 4.6 Create and Switch Using Checkout
+- **Command:** `git checkout -b <branch-name>`
+- **Purpose:** Creates a new branch and switches to it.
+- **Example:** `git checkout -b feature-3`
+
+### 4.7 Delete a Merged Branch
 - **Command:** `git branch -d <branch-name>`
-- **Purpose:** Deletes a local branch that has been merged.
-- **Example:** `git branch -d feature-update`
+- **Purpose:** Safely deletes a local branch that has been merged or whose changes are already integrated.
+- **Example:** `git branch -d feature-2`
 
-### 5.4 View Remote Repositories
+### 4.8 Force Delete a Branch
+- **Command:** `git branch -D <branch-name>`
+- **Purpose:** Force-deletes a local branch even if it contains unmerged changes. Use carefully.
+- **Example:** `git branch -D feature-2`
+
+### 4.9 Rename the Current Branch
+- **Command:** `git branch -M <new-branch-name>`
+- **Purpose:** Renames the current branch.
+- **Example:** `git branch -M main`
+
+### 4.10 View Remote Branches
+- **Command:** `git branch -r`
+- **Purpose:** Displays remote-tracking branches.
+- **Example:** `git branch -r`
+
+### 4.11 View All Branches
+- **Command:** `git branch -a`
+- **Purpose:** Displays all local and remote-tracking branches.
+- **Example:** `git branch -a`
+
+## 5. Git Remote & GitHub Commands
+
+### 5.1 View Remote Repositories
 - **Command:** `git remote -v`
 - **Purpose:** Displays the URLs of configured remote repositories.
 - **Example:** `git remote -v`
 
-### 5.5 Clone a Repository
-- **Command:** `git clone <repository-url>`
-- **Purpose:** Creates a local copy of a remote repository.
-- **Example:** `git clone https://github.com/user/repository.git`
+### 5.2 Add a Remote Repository
+- **Command:** `git remote add <remote-name> <repository-url>`
+- **Purpose:** Connects a local repository to a remote repository.
+- **Example:** `git remote add origin https://github.com/username/repository.git`
 
-### 5.6 Fetch Remote Changes
+### 5.3 Rename a Remote
+- **Command:** `git remote rename <old-name> <new-name>`
+- **Purpose:** Changes the name of an existing remote.
+- **Example:** `git remote rename origin github`
+
+### 5.4 Remove a Remote
+- **Command:** `git remote remove <remote-name>`
+- **Purpose:** Removes a configured remote connection without deleting local commits.
+- **Example:** `git remote remove origin`
+
+### 5.5 Push Main Branch to GitHub
+- **Command:** `git push -u origin main`
+- **Purpose:** Pushes the local main branch to GitHub and sets its upstream tracking branch.
+- **Example:** `git push -u origin main`
+
+### 5.6 Push a New Branch to GitHub
+- **Command:** `git push -u origin <branch-name>`
+- **Purpose:** Uploads a local branch to GitHub and sets upstream tracking.
+- **Example:** `git push -u origin feature-1`
+
+### 5.7 Push Local Commits
+- **Command:** `git push <remote-name> <branch-name>`
+- **Purpose:** Uploads local commits to a remote branch.
+- **Example:** `git push origin main`
+
+### 5.8 Fetch Remote Changes
 - **Command:** `git fetch <remote-name>`
 - **Purpose:** Downloads updates from a remote repository without integrating them into the current branch.
 - **Example:** `git fetch origin`
 
-### 5.7 Pull Remote Changes
+### 5.9 Pull Remote Changes
 - **Command:** `git pull <remote-name> <branch-name>`
 - **Purpose:** Fetches and integrates changes from a remote branch into the current branch.
-- **Example:** `git pull origin master`
+- **Example:** `git pull origin main`
 
-### 5.8 Push Local Commits
-- **Command:** `git push <remote-name> <branch-name>`
-- **Purpose:** Uploads local commits to a remote repository.
-- **Example:** `git push origin master`
+### 5.10 Clone a Repository
+- **Command:** `git clone <repository-url>`
+- **Purpose:** Creates a local copy of a remote repository.
+- **Example:** `git clone https://github.com/username/repository.git`
 
-## 6. Undo Changes & Stash Commands
+## 6. Fork & Upstream Commands
 
-### 6.1 Discard Unstaged Changes
+### 6.1 Add the Original Repository as Upstream
+- **Command:** `git remote add upstream <original-repository-url>`
+- **Purpose:** Connects a forked local repository to the original repository.
+- **Example:** `git remote add upstream https://github.com/original-owner/repository.git`
+
+### 6.2 Fetch Updates from Upstream
+- **Command:** `git fetch upstream`
+- **Purpose:** Downloads updates from the original repository without merging them.
+- **Example:** `git fetch upstream`
+
+### 6.3 Merge Upstream Main into Local Main
+- **Command:** `git merge upstream/main`
+- **Purpose:** Integrates the latest upstream main branch changes into the current local branch.
+- **Example:** `git merge upstream/main`
+
+### 6.4 Push Updated Main to Fork
+- **Command:** `git push origin main`
+- **Purpose:** Pushes the updated local main branch to your fork on GitHub.
+- **Example:** `git push origin main`
+
+**Note:**
+- `origin` usually refers to your own remote repository or fork.
+- `upstream` usually refers to the original repository from which you created your fork.
+- A fork is a GitHub feature, whereas clone is a Git command.
+
+## 7. Undo Changes & Stash Commands
+
+### 7.1 Discard Unstaged Changes
 - **Command:** `git restore <file-name>`
 - **Purpose:** Discards unstaged changes in a specified tracked file.
 - **Example:** `git restore git-commands.md`
 - **Note:** This permanently discards the unstaged changes in that file.
 
-### 6.2 Unstage a File
+### 7.2 Unstage a File
 - **Command:** `git restore --staged <file-name>`
 - **Purpose:** Removes a file from the staging area without deleting its working directory changes.
 - **Example:** `git restore --staged git-commands.md`
 
-### 6.3 Temporarily Save Changes
+### 7.3 Temporarily Save Changes
 - **Command:** `git stash`
 - **Purpose:** Temporarily saves tracked changes and restores a clean working directory.
 - **Example:** `git stash`
 
-### 6.4 Include Untracked Files in a Stash
+### 7.4 Include Untracked Files in a Stash
 - **Command:** `git stash -u`
 - **Purpose:** Temporarily saves tracked and untracked files.
 - **Example:** `git stash -u`
 
-### 6.5 View Stashed Changes
+### 7.5 View Stashed Changes
 - **Command:** `git stash list`
 - **Purpose:** Displays all saved stashes.
 - **Example:** `git stash list`
 
-### 6.6 Restore Stashed Changes
+### 7.6 Restore Stashed Changes
 - **Command:** `git stash pop`
 - **Purpose:** Applies the latest stash and removes it from the stash list if successfully applied.
 - **Example:** `git stash pop`
 
-### 6.7 Apply a Stash Without Removing It
+### 7.7 Apply a Stash Without Removing It
 - **Command:** `git stash apply`
 - **Purpose:** Applies the latest stash while keeping it in the stash list.
 - **Example:** `git stash apply`
@@ -181,11 +263,16 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Configured Git username and email.
 - Initialized a local Git repository.
 - Explored the hidden `.git` directory.
-- Learned Git setup, configuration and basic workflow commands.
 - Practised staging and committing changes.
 - Learned how to view changes and commit history.
-- Explored additional Git branch and comparison commands.
-- Learned branch switching and remote repository commands.
-- Learned how to restore changes and temporarily save work using Git stash.
+- Explored Git branching, branch creation, switching and deletion.
+- Practised creating independent commits on feature branches.
+- Learned the difference between `git switch` and `git checkout`.
+- Learned how to connect local repositories to GitHub.
+- Practised pushing, fetching and pulling remote changes.
+- Learned the difference between clone and fork.
+- Understood origin and upstream remotes.
+- Learned how to synchronize a fork with the original repository.
+- Practised restoring changes and temporarily saving work using Git stash.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
