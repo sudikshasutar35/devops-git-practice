@@ -1,1 +1,2 @@
 Signup feature started
+Email verification added
