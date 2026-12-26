@@ -1,0 +1,2 @@
+Hotfix started
+Fix authentication validation bug
