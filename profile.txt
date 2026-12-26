@@ -1,0 +1,4 @@
+Profile page created
+User details section added
+Profile photo section added
+Profile settings section added
