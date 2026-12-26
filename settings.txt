@@ -1,2 +1,3 @@
 Settings feature started
 Theme settings added
+Notification preferences added
