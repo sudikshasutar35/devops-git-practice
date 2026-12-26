@@ -1,1 +1,2 @@
 Settings feature started
+Theme settings added
