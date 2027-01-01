@@ -43,7 +43,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 2.4 Stage All Changes
 - **Command:** `git add .`
-- **Purpose:** Stages all changes in the current directory and its subdirectories.
+- **Purpose:** Stages changes in the current directory and its subdirectories.
 - **Example:** `git add .`
 
 ### 2.5 Commit Changes
@@ -117,7 +117,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 4.7 Delete a Merged Branch
 - **Command:** `git branch -d <branch-name>`
-- **Purpose:** Safely deletes a local branch that has been merged or whose changes are already integrated.
+- **Purpose:** Safely deletes a local branch when Git considers its changes integrated.
 - **Example:** `git branch -d feature-2`
 
 ### 4.8 Force Delete a Branch
@@ -127,7 +127,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 4.9 Rename the Current Branch
 - **Command:** `git branch -M <new-branch-name>`
-- **Purpose:** Renames the current branch.
+- **Purpose:** Renames the current branch. The `-M` option forces the rename if the destination branch already exists.
 - **Example:** `git branch -M main`
 
 ### 4.10 View Remote Branches
@@ -186,6 +186,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Command:** `git pull <remote-name> <branch-name>`
 - **Purpose:** Fetches and integrates changes from a remote branch into the current branch.
 - **Example:** `git pull origin main`
+- **Note:** This command integrates `origin/main` into whichever local branch is currently checked out. Make sure you are on the intended branch before running it.
 
 ### 5.10 Clone a Repository
 - **Command:** `git clone <repository-url>`
@@ -206,10 +207,11 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 6.3 Merge Upstream Main into Local Main
 - **Command:** `git merge upstream/main`
-- **Purpose:** Integrates the latest fetched upstream main branch changes into the current local main branch.
+- **Purpose:** Integrates the latest fetched changes from the upstream main branch into the current local main branch.
 - **Example:**
 
 ```bash
+git fetch upstream
 git switch main
 git merge upstream/main
 ```
@@ -224,6 +226,7 @@ git merge upstream/main
 - `upstream` usually refers to the original repository from which you created a fork.
 - A fork is a GitHub feature, whereas clone is a Git command.
 - Fetch upstream changes before merging them into your local branch.
+- Make sure the correct local branch is checked out before merging or pushing.
 
 ## 7. Git Merge & Rebase Commands
 
@@ -249,7 +252,7 @@ git merge upstream/main
 
 ### 7.5 Abort Merge
 - **Command:** `git merge --abort`
-- **Purpose:** Cancels an ongoing merge operation.
+- **Purpose:** Cancels an ongoing merge operation and attempts to restore the pre-merge state.
 - **Example:** `git merge --abort`
 
 ## 8. Git Stash & Cherry-Pick Commands
@@ -296,7 +299,7 @@ git merge upstream/main
 - **Command:** `git restore <file-name>`
 - **Purpose:** Discards unstaged changes in a specified tracked file.
 - **Example:** `git restore git-commands.md`
-- **Note:** This discards the unstaged changes in that file. Use carefully.
+- **Note:** This discards unstaged changes in that file. Use carefully.
 
 ### 9.2 Unstage a File
 - **Command:** `git restore --staged <file-name>`
@@ -337,24 +340,83 @@ git merge upstream/main
 - **Example:** `git reflog`
 
 **Note:** Reflog can help locate commits after a reset. The old commit may remain recoverable for a limited time, but reflog is not a permanent backup.
-
 ## 11. Git Branching Strategies
 
 ### 11.1 GitFlow
+
 - **Description:** Uses separate branches for features, development, releases, and hotfixes.
 - **Main Branches:** `main` and `develop`.
-- **Purpose:** Suitable for projects with planned releases and multiple development stages.
+- **Supporting Branches:** `feature`, `release`, and `hotfix`.
+- **Workflow:**
+  1. Developers create feature branches from `develop`.
+  2. Completed features are merged back into `develop`.
+  3. A release branch is created when preparing a release.
+  4. After testing, the release branch is merged into `main` and `develop`.
+  5. Hotfix branches are created from `main` to fix production issues.
+  6. Completed hotfixes are merged into both `main` and `develop`.
+- **Advantages:**
+  - Provides a structured development process.
+  - Supports planned and scheduled releases.
+  - Separates ongoing development from production releases.
+- **Disadvantages:**
+  - More complex than simpler branching strategies.
+  - Requires additional branch management.
+  - Can slow down integration if branches remain open for a long time.
+- **Use Cases:** Suitable for projects with planned releases, multiple development stages, and version management.
 
 ### 11.2 GitHub Flow
+
 - **Description:** Uses a simple branch-based workflow where developers create feature branches and open pull requests.
 - **Main Branch:** `main`.
-- **Purpose:** Suitable for teams that release changes frequently.
+- **Workflow:**
+  1. Developers create a branch from `main`.
+  2. They make changes and commit them to the feature branch.
+  3. They open a pull request for code review.
+  4. After review and required checks, the branch is merged into `main`.
+  5. The application can be deployed from `main`, depending on the project's deployment process.
+- **Advantages:**
+  - Simple and easy to understand.
+  - Encourages code reviews through pull requests.
+  - Supports frequent integration and deployment.
+- **Disadvantages:**
+  - Requires reliable automated testing.
+  - Frequent releases need good deployment and monitoring practices.
+  - May require additional controls for complex release management.
+- **Use Cases:** Suitable for small and medium-sized teams, web applications, and projects that release changes frequently.
 
 ### 11.3 Trunk-Based Development
-- **Description:** Developers integrate small changes frequently into a shared main branch.
-- **Main Branch:** `main` or trunk.
-- **Purpose:** Supports continuous integration and frequent delivery.
 
+- **Description:** Developers integrate small changes frequently into a shared main branch, called the trunk.
+- **Main Branch:** `main` or trunk.
+- **Workflow:**
+  1. Developers work on small changes.
+  2. Changes are integrated into the shared trunk frequently.
+  3. Automated tests and continuous integration checks validate changes.
+  4. Short-lived branches may be used when needed.
+  5. Feature flags can help keep incomplete features disabled.
+- **Advantages:**
+  - Reduces long-running branch conflicts.
+  - Encourages continuous integration.
+  - Supports frequent delivery.
+  - Keeps changes small and easier to review.
+- **Disadvantages:**
+  - Requires strong automated testing.
+  - Requires frequent communication and coordination.
+  - Poorly tested changes can affect the shared main branch.
+- **Use Cases:** Suitable for teams practising continuous integration and continuous delivery with reliable automation.
+
+### 11.4 Choosing a Branching Strategy
+
+- **Startups and small teams:** GitHub Flow is often a practical choice because it is simple and supports frequent releases.
+- **Large projects with scheduled releases:** GitFlow can be useful when separate development, release, and hotfix stages are required.
+- **Teams practising continuous delivery:** Trunk-Based Development is suitable when automated testing and integration processes are mature.
+
+### 11.5 Example of an Open-Source Project
+
+- **Project:** Git
+- **Repository:** https://github.com/git/git
+- **Purpose:** Git is an open-source version control system.
+- **Learning Point:** Its public repository can be explored to understand real-world commits, branches, collaboration, code reviews, and contribution workflows.
 ## Learning Progress
 
 - Verified Git installation and version.
