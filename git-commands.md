@@ -1,4 +1,3 @@
-
 # Git Commands Reference
 
 A personal reference guide for Git commands learned during the 90DaysOfDevOps challenge.
@@ -11,14 +10,14 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git --version`
 
 ### 1.2 Configure Git Username
-- **Command:** `git config --global user.name "Sudiksha Sutar"`
+- **Command:** `git config --global user.name "Your Name"`
 - **Purpose:** Sets the username used to identify commits.
-- **Example:** `git config --global user.name "Sudiksha Sutar"`
+- **Example:** `git config --global user.name "Your Name"`
 
 ### 1.3 Configure Git Email
-- **Command:** `git config --global user.email "sudikshasutar@gmail.com"`
+- **Command:** `git config --global user.email "your-email@example.com"`
 - **Purpose:** Sets the email address associated with Git commits.
-- **Example:** `git config --global user.email "sudikshasutar@gmail.com"`
+- **Example:** `git config --global user.email "your-email@example.com"`
 
 ### 1.4 View Git Configuration
 - **Command:** `git config --global --list`
@@ -202,13 +201,18 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 6.2 Fetch Updates from Upstream
 - **Command:** `git fetch upstream`
-- **Purpose:** Downloads updates from the original repository without merging them.
+- **Purpose:** Downloads updates from the original repository without merging them into the current branch.
 - **Example:** `git fetch upstream`
 
 ### 6.3 Merge Upstream Main into Local Main
 - **Command:** `git merge upstream/main`
-- **Purpose:** Integrates the latest upstream main branch changes into the current local branch.
-- **Example:** `git merge upstream/main`
+- **Purpose:** Integrates the latest fetched upstream main branch changes into the current local main branch.
+- **Example:**
+
+```bash
+git switch main
+git merge upstream/main
+```
 
 ### 6.4 Push Updated Main to Fork
 - **Command:** `git push origin main`
@@ -217,8 +221,9 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 **Note:**
 - `origin` usually refers to your own remote repository or fork.
-- `upstream` usually refers to the original repository from which you created your fork.
+- `upstream` usually refers to the original repository from which you created a fork.
 - A fork is a GitHub feature, whereas clone is a Git command.
+- Fetch upstream changes before merging them into your local branch.
 
 ## 7. Git Merge & Rebase Commands
 
@@ -234,7 +239,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 7.3 Continue Rebase
 - **Command:** `git rebase --continue`
-- **Purpose:** Continues the rebase after resolving conflicts.
+- **Purpose:** Continues the rebase after resolving conflicts and staging the resolved files.
 - **Example:** `git rebase --continue`
 
 ### 7.4 Abort Rebase
@@ -258,6 +263,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Command:** `git stash -u`
 - **Purpose:** Temporarily saves tracked and untracked files.
 - **Example:** `git stash -u`
+- **Note:** Use `git stash -a` to include ignored files as well.
 
 ### 8.3 View Stashed Changes
 - **Command:** `git stash list`
@@ -275,9 +281,9 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Example:** `git stash apply`
 
 ### 8.6 Drop a Stash
-- **Command:** `git stash drop stash@{0}`
+- **Command:** `git stash drop "stash@{0}"`
 - **Purpose:** Deletes a selected stash entry.
-- **Example:** `git stash drop stash@{0}`
+- **Example:** `git stash drop "stash@{0}"`
 
 ### 8.7 Cherry-Pick a Commit
 - **Command:** `git cherry-pick <commit-id>`
@@ -290,7 +296,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Command:** `git restore <file-name>`
 - **Purpose:** Discards unstaged changes in a specified tracked file.
 - **Example:** `git restore git-commands.md`
-- **Note:** This permanently discards the unstaged changes in that file.
+- **Note:** This discards the unstaged changes in that file. Use carefully.
 
 ### 9.2 Unstage a File
 - **Command:** `git restore --staged <file-name>`
@@ -301,19 +307,19 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 10.1 Soft Reset
 - **Command:** `git reset --soft HEAD~1`
-- **Purpose:** Moves HEAD back by one commit but keeps the changes staged.
+- **Purpose:** Moves the current branch and HEAD back by one commit while keeping the changes staged.
 - **Example:** `git reset --soft HEAD~1`
 
 ### 10.2 Mixed Reset
 - **Command:** `git reset --mixed HEAD~1`
-- **Purpose:** Moves HEAD back by one commit and keeps changes in the working directory as unstaged changes.
+- **Purpose:** Moves the current branch and HEAD back by one commit and keeps the changes in the working directory as unstaged changes.
 - **Example:** `git reset --mixed HEAD~1`
 
 ### 10.3 Hard Reset
 - **Command:** `git reset --hard HEAD~1`
-- **Purpose:** Moves HEAD back by one commit and discards tracked changes from the index and working directory.
+- **Purpose:** Moves the current branch and HEAD back by one commit and resets the index and tracked working-directory files to that commit.
 - **Example:** `git reset --hard HEAD~1`
-- **Warning:** This can permanently discard work. Use carefully.
+- **Warning:** This discards tracked changes in the index and working directory. Use carefully. Untracked files are not normally removed by this command.
 
 ### 10.4 Revert a Commit
 - **Command:** `git revert <commit-id>`
@@ -329,6 +335,8 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - **Command:** `git reflog`
 - **Purpose:** Displays recent movements of HEAD and helps locate previous commit positions.
 - **Example:** `git reflog`
+
+**Note:** Reflog can help locate commits after a reset. The old commit may remain recoverable for a limited time, but reflog is not a permanent backup.
 
 ## 11. Git Branching Strategies
 
