@@ -1,3 +1,4 @@
+
 # Git Commands Reference
 
 A personal reference guide for Git commands learned during the 90DaysOfDevOps challenge.
@@ -55,7 +56,7 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 
 ### 3.1 View Unstaged Changes
 - **Command:** `git diff`
-- **Purpose:** Displays changes in tracked files that have not yet been staged.
+- **Purpose:** Displays changes in tracked files that have not been staged.
 - **Example:** `git diff`
 
 ### 3.2 View Staged Changes
@@ -219,43 +220,132 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - `upstream` usually refers to the original repository from which you created your fork.
 - A fork is a GitHub feature, whereas clone is a Git command.
 
-## 7. Undo Changes & Stash Commands
+## 7. Git Merge & Rebase Commands
 
-### 7.1 Discard Unstaged Changes
+### 7.1 Merge a Branch
+- **Command:** `git merge <branch-name>`
+- **Purpose:** Integrates changes from another branch into the current branch.
+- **Example:** `git merge feature-login`
+
+### 7.2 Rebase a Branch
+- **Command:** `git rebase <branch-name>`
+- **Purpose:** Reapplies the current branch commits on top of another branch.
+- **Example:** `git rebase main`
+
+### 7.3 Continue Rebase
+- **Command:** `git rebase --continue`
+- **Purpose:** Continues the rebase after resolving conflicts.
+- **Example:** `git rebase --continue`
+
+### 7.4 Abort Rebase
+- **Command:** `git rebase --abort`
+- **Purpose:** Cancels an ongoing rebase and returns to the previous state.
+- **Example:** `git rebase --abort`
+
+### 7.5 Abort Merge
+- **Command:** `git merge --abort`
+- **Purpose:** Cancels an ongoing merge operation.
+- **Example:** `git merge --abort`
+
+## 8. Git Stash & Cherry-Pick Commands
+
+### 8.1 Temporarily Save Changes
+- **Command:** `git stash`
+- **Purpose:** Temporarily saves tracked changes and restores a clean working directory.
+- **Example:** `git stash`
+
+### 8.2 Include Untracked Files in a Stash
+- **Command:** `git stash -u`
+- **Purpose:** Temporarily saves tracked and untracked files.
+- **Example:** `git stash -u`
+
+### 8.3 View Stashed Changes
+- **Command:** `git stash list`
+- **Purpose:** Displays all saved stashes.
+- **Example:** `git stash list`
+
+### 8.4 Restore Stashed Changes
+- **Command:** `git stash pop`
+- **Purpose:** Applies the latest stash and removes it from the stash list if successfully applied.
+- **Example:** `git stash pop`
+
+### 8.5 Apply a Stash Without Removing It
+- **Command:** `git stash apply`
+- **Purpose:** Applies the latest stash while keeping it in the stash list.
+- **Example:** `git stash apply`
+
+### 8.6 Drop a Stash
+- **Command:** `git stash drop stash@{0}`
+- **Purpose:** Deletes a selected stash entry.
+- **Example:** `git stash drop stash@{0}`
+
+### 8.7 Cherry-Pick a Commit
+- **Command:** `git cherry-pick <commit-id>`
+- **Purpose:** Applies the changes introduced by a specific commit to the current branch.
+- **Example:** `git cherry-pick abc1234`
+
+## 9. Undo Changes & Restore Commands
+
+### 9.1 Discard Unstaged Changes
 - **Command:** `git restore <file-name>`
 - **Purpose:** Discards unstaged changes in a specified tracked file.
 - **Example:** `git restore git-commands.md`
 - **Note:** This permanently discards the unstaged changes in that file.
 
-### 7.2 Unstage a File
+### 9.2 Unstage a File
 - **Command:** `git restore --staged <file-name>`
 - **Purpose:** Removes a file from the staging area without deleting its working directory changes.
 - **Example:** `git restore --staged git-commands.md`
 
-### 7.3 Temporarily Save Changes
-- **Command:** `git stash`
-- **Purpose:** Temporarily saves tracked changes and restores a clean working directory.
-- **Example:** `git stash`
+## 10. Git Reset & Revert Commands
 
-### 7.4 Include Untracked Files in a Stash
-- **Command:** `git stash -u`
-- **Purpose:** Temporarily saves tracked and untracked files.
-- **Example:** `git stash -u`
+### 10.1 Soft Reset
+- **Command:** `git reset --soft HEAD~1`
+- **Purpose:** Moves HEAD back by one commit but keeps the changes staged.
+- **Example:** `git reset --soft HEAD~1`
 
-### 7.5 View Stashed Changes
-- **Command:** `git stash list`
-- **Purpose:** Displays all saved stashes.
-- **Example:** `git stash list`
+### 10.2 Mixed Reset
+- **Command:** `git reset --mixed HEAD~1`
+- **Purpose:** Moves HEAD back by one commit and keeps changes in the working directory as unstaged changes.
+- **Example:** `git reset --mixed HEAD~1`
 
-### 7.6 Restore Stashed Changes
-- **Command:** `git stash pop`
-- **Purpose:** Applies the latest stash and removes it from the stash list if successfully applied.
-- **Example:** `git stash pop`
+### 10.3 Hard Reset
+- **Command:** `git reset --hard HEAD~1`
+- **Purpose:** Moves HEAD back by one commit and discards tracked changes from the index and working directory.
+- **Example:** `git reset --hard HEAD~1`
+- **Warning:** This can permanently discard work. Use carefully.
 
-### 7.7 Apply a Stash Without Removing It
-- **Command:** `git stash apply`
-- **Purpose:** Applies the latest stash while keeping it in the stash list.
-- **Example:** `git stash apply`
+### 10.4 Revert a Commit
+- **Command:** `git revert <commit-id>`
+- **Purpose:** Creates a new commit that reverses the changes introduced by the specified commit.
+- **Example:** `git revert a39e54d`
+
+### 10.5 Revert Without Opening the Editor
+- **Command:** `git revert --no-edit <commit-id>`
+- **Purpose:** Reverts a commit using the default commit message without opening the text editor.
+- **Example:** `git revert --no-edit a39e54d`
+
+### 10.6 View Reference Log
+- **Command:** `git reflog`
+- **Purpose:** Displays recent movements of HEAD and helps locate previous commit positions.
+- **Example:** `git reflog`
+
+## 11. Git Branching Strategies
+
+### 11.1 GitFlow
+- **Description:** Uses separate branches for features, development, releases, and hotfixes.
+- **Main Branches:** `main` and `develop`.
+- **Purpose:** Suitable for projects with planned releases and multiple development stages.
+
+### 11.2 GitHub Flow
+- **Description:** Uses a simple branch-based workflow where developers create feature branches and open pull requests.
+- **Main Branch:** `main`.
+- **Purpose:** Suitable for teams that release changes frequently.
+
+### 11.3 Trunk-Based Development
+- **Description:** Developers integrate small changes frequently into a shared main branch.
+- **Main Branch:** `main` or trunk.
+- **Purpose:** Supports continuous integration and frequent delivery.
 
 ## Learning Progress
 
@@ -265,16 +355,25 @@ A personal reference guide for Git commands learned during the 90DaysOfDevOps ch
 - Explored the hidden `.git` directory.
 - Practised staging and committing changes.
 - Learned how to view changes and commit history.
-- Explored Git branching, branch creation, switching and deletion.
+- Explored Git branching, branch creation, switching, and deletion.
 - Practised creating independent commits on feature branches.
 - Learned the difference between `git switch` and `git checkout`.
 - Learned how to connect local repositories to GitHub.
-- Practised pushing, fetching and pulling remote changes.
+- Practised pushing, fetching, and pulling remote changes.
 - Learned the difference between clone and fork.
 - Understood origin and upstream remotes.
 - Learned how to synchronize a fork with the original repository.
 - Practised restoring changes and temporarily saving work using Git stash.
+- Practised merging and rebasing branches.
+- Learned how to resolve merge conflicts.
+- Practised stashing and cherry-picking commits.
+- Practised Git reset using soft, mixed, and hard modes.
+- Practised Git revert to undo a commit while preserving the original commit history.
+- Compared Git reset and Git revert.
+- Learned GitFlow, GitHub Flow, and Trunk-Based Development.
 
 **Note:** This reference will be updated regularly as I learn new Git commands throughout the 90DaysOfDevOps challenge.
 
 - Day 23: Practised Git branching, remote repositories, pushing, fetching, and pulling.
+- Day 24: Practised merging, rebasing, resolving conflicts, stashing, and cherry-picking.
+- Day 25: Practised Git reset, revert, and branching strategies.
